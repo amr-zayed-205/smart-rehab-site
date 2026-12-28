@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Nav from "./nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,25 +16,24 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <header className="site-header">
-          <Link href="/" className="brand">
-            <span className="brand-mark">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M4 13h4l2-6 4 12 2-6h4"
-                  stroke="#ffffff"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            Smart Rehab
-          </Link>
-          <nav className="site-nav">
-            <Link href="/">Home</Link>
-            <Link href="/idea">The Idea</Link>
-            <Link href="/team">Team</Link>
-          </nav>
+          <div className="site-header-inner">
+            <Link href="/" className="brand">
+              <span className="brand-mark" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 13h4l2-6 4 12 2-6h4"
+                    stroke="#ffffff"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span className="brand-name">Smart Rehab</span>
+            </Link>
+
+            <Nav />
+          </div>
         </header>
 
         <main className="site-main">{children}</main>

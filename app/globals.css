@@ -43,15 +43,21 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 28px;
+  height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 16px 28px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  gap: 24px;
 }
 
 .brand {
@@ -59,39 +65,65 @@ a {
   align-items: center;
   gap: 9px;
   font-weight: 650;
-  font-size: 16px;
+  font-size: 15.5px;
   letter-spacing: -0.01em;
   text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .brand-mark {
-  width: 26px;
-  height: 26px;
+  width: 25px;
+  height: 25px;
   border-radius: 8px;
-  background: linear-gradient(150deg, var(--accent), #12b981);
+  background: linear-gradient(150deg, #12b981, var(--accent));
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 10px -4px rgba(14, 159, 110, 0.6);
+  box-shadow: 0 3px 9px -3px rgba(14, 159, 110, 0.65);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 26px;
 }
 
 .site-nav a {
+  position: relative;
   color: var(--muted);
   text-decoration: none;
   font-size: 14.5px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  transition: color 0.15s ease, background 0.15s ease;
+  font-weight: 500;
+  padding: 5px 0;
+  transition: color 0.16s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.18s ease;
 }
 
 .site-nav a:hover {
-  color: var(--accent-dark);
-  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  transform: scaleX(1);
+}
+
+.site-nav a.active {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .site-main {
@@ -475,6 +507,30 @@ h2 {
 }
 
 @media (max-width: 600px) {
+  .site-header-inner {
+    padding: 0 18px;
+    height: 56px;
+    gap: 14px;
+  }
+
+  .brand {
+    font-size: 14.5px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 23px;
+    height: 23px;
+  }
+
+  .site-nav {
+    gap: 16px;
+  }
+
+  .site-nav a {
+    font-size: 13.5px;
+  }
+
   .site-main {
     padding: 40px 20px 60px;
   }
