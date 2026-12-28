@@ -30,35 +30,43 @@ export default function IdeaPage() {
         ← Back to home
       </Link>
 
-      <h1>The idea</h1>
+      <div className="page-head">
+        <h1>The idea</h1>
+        <p>What Smart Rehab solves, and how one session actually works.</p>
+      </div>
 
-      <h2>The problem</h2>
-      <p>
-        Rehabilitation does not end when the patient leaves the clinic. Most home
-        programmes are a printed sheet of movements repeated alone for weeks, and
-        three things go wrong. The patient is not sure the movement is correct, the
-        number of repetitions is guessed, and the doctor only finds out how it went
-        at the next visit, sometimes weeks later.
-      </p>
+      <div className="block">
+        <h2>The problem</h2>
+        <p>
+          Rehabilitation does not end when the patient leaves the clinic. Most home
+          programmes are a printed sheet of movements repeated alone for weeks, and
+          three things go wrong. The patient is not sure the movement is correct, the
+          number of repetitions is guessed, and the doctor only finds out how it went
+          at the next visit, sometimes weeks later.
+        </p>
+      </div>
 
-      <h2>Our solution</h2>
-      <p>
-        Smart Rehab turns the laptop or phone camera into a lightweight movement
-        coach. The patient opens the page and exercises in front of the camera. The
-        system tracks the body, counts the repetitions, scores the form and speaks a
-        correction when the movement drifts. At the end of the session the patient
-        has real numbers instead of a guess, and the doctor gets a report instead of
-        a memory. The video itself never leaves the device, only the numbers travel.
-      </p>
+      <div className="block">
+        <h2>Our solution</h2>
+        <p>
+          Smart Rehab turns the laptop or phone camera into a lightweight movement
+          coach. The patient opens the page and exercises in front of the camera. The
+          system tracks the body, counts the repetitions, scores the form and speaks a
+          correction when the movement drifts. At the end of the session the patient
+          has real numbers instead of a guess, and the doctor gets a report instead of
+          a memory. The video itself never leaves the device, only the numbers travel.
+        </p>
+      </div>
 
-      <h2>How one session works</h2>
+      <h2 style={{ marginTop: "34px" }}>How one session works</h2>
       <ol className="steps">
         {steps.map((step, index) => (
           <li key={step.title}>
-            <strong>
-              {index + 1}. {step.title}
-            </strong>
-            <span>{step.text}</span>
+            <div className="step-num">{index + 1}</div>
+            <div>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </div>
           </li>
         ))}
       </ol>
