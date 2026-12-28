@@ -16,6 +16,17 @@ export default function RootLayout({
       <body>
         <header className="site-header">
           <Link href="/" className="brand">
+            <span className="brand-mark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 13h4l2-6 4 12 2-6h4"
+                  stroke="#ffffff"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
             Smart Rehab
           </Link>
           <nav className="site-nav">
